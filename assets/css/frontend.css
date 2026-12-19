@@ -1,0 +1,76 @@
+/* AJS Product Options: product page */
+
+.ajs-po-options {
+	margin: 0 0 1.5em;
+	width: 100%;
+}
+
+.ajs-po-option {
+	margin: 0 0 1.25em;
+	padding: 0;
+	border: 0;
+	background: none;
+	min-width: 0;
+}
+
+.ajs-po-options .ajs-po-label {
+	display: block;
+	font-weight: 600;
+	margin: 0 0 0.4em;
+	padding: 0;
+}
+
+.ajs-po-options .required {
+	text-decoration: none;
+	border: 0;
+}
+
+.ajs-po-price {
+	font-weight: 400;
+	opacity: 0.75;
+}
+
+.ajs-po-help {
+	margin: -0.2em 0 0.5em;
+	font-size: 0.875em;
+	opacity: 0.8;
+}
+
+.ajs-po-choice {
+	display: block;
+	margin: 0 0 0.3em;
+	cursor: pointer;
+}
+
+.ajs-po-options select,
+.ajs-po-options input[type="text"] {
+	width: 100%;
+	max-width: 24em;
+	box-sizing: border-box;
+}
+
+.ajs-po-number input {
+	width: 7em;
+}
+
+.ajs-po-totals {
+	margin: 0.5em 0 0;
+	padding: 0.75em 1em;
+	background: rgba(0, 0, 0, 0.03);
+	border-radius: 3px;
+}
+
+.ajs-po-totals-row {
+	display: flex;
+	justify-content: space-between;
+	max-width: 24em;
+}
+
+.ajs-po-totals-row--final {
+	font-weight: 600;
+}
+
+/* The add-to-cart form is a flex row in some themes; options need the full width. */
+form.cart .ajs-po-options {
+	flex-basis: 100%;
+}
