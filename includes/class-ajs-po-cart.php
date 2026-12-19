@@ -74,7 +74,8 @@ class AJS_PO_Cart {
 
 			if ( $errors ) {
 				/* translators: %s: product name */
-				wc_add_notice( sprintf( esc_html__( 'The options of "%s" have changed since you ordered it. Please choose them again.', 'ajs-product-options' ), esc_html( get_the_title( $product_id ) ) ), 'error' );
+				// WooCommerce runs notices through wp_kses when it prints them; escaping here would show &quot; in the block cart.
+				wc_add_notice( sprintf( __( 'The options of "%s" have changed since you ordered it. Please choose them again.', 'ajs-product-options' ), wp_strip_all_tags( get_the_title( $product_id ) ) ), 'error' );
 				return false;
 			}
 			return $passed;
@@ -109,7 +110,7 @@ class AJS_PO_Cart {
 
 		$errors = AJS_PO_Submission::validate( $fields, $values );
 		foreach ( $errors as $error ) {
-			wc_add_notice( esc_html( $error ), 'error' );
+			wc_add_notice( wp_strip_all_tags( $error ), 'error' ); // Plain text; WooCommerce escapes notices on output.
 		}
 		if ( $errors ) {
 			return false;

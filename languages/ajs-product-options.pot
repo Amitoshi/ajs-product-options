@@ -1,0 +1,401 @@
+# Copyright (C) 2026 Amit Jyoti Shaw
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AJS Product Options & Pricing 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ajs-product-options\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-19T07:44:28+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: ajs-product-options\n"
+
+#. Plugin Name of the plugin
+#: ajs-product-options.php
+msgid "AJS Product Options & Pricing"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: ajs-product-options.php
+msgid "https://github.com/Amitoshi/ajs-product-options"
+msgstr ""
+
+#. Description of the plugin
+#: ajs-product-options.php
+msgid "Extra product options (select, radio, checkbox, text, number, file upload) that change the price: fixed amount, percentage or price per unit. No paid add-ons plugin needed."
+msgstr ""
+
+#. Author of the plugin
+#: ajs-product-options.php
+msgid "Amit Jyoti Shaw"
+msgstr ""
+
+#. Author URI of the plugin
+#: ajs-product-options.php
+msgid "https://amitjyotishaw.com"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:34
+#: includes/class-ajs-po-frontend.php:89
+msgid "Options"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:57
+msgid "Options are shown above the Add to cart button. Prices are added to the product price for each item in the cart."
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:69
+msgid "No options yet."
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:73
+msgid "Add option"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:74
+msgid "Options without a label, and choice lists without choices, are not saved."
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:79
+msgid "Copy options to"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:81
+msgid "Search for products&hellip;"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:84
+msgid "When you update this product, the products chosen here get the same options. Their own options are replaced."
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:133
+msgid "Drag to reorder"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:134
+#: includes/admin/class-ajs-po-admin.php:389
+msgid "New option"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:137
+#: includes/admin/class-ajs-po-admin.php:162
+msgid "Required"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:140
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:141
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:149
+msgid "Label"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:150
+msgid "e.g. Size"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:154
+msgid "Type"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:167
+msgid "Help text"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:176
+#: includes/admin/class-ajs-po-admin.php:267
+msgid "Choice"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:177
+#: includes/admin/class-ajs-po-admin.php:194
+msgid "Price"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:178
+#: includes/admin/class-ajs-po-admin.php:200
+#: includes/admin/class-ajs-po-admin.php:277
+msgid "Amount"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:190
+msgid "Add choice"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:204
+msgid "Number"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:206
+msgid "Min"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:210
+msgid "Max"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:211
+msgid "none"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:214
+msgid "Step"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:218
+msgid "Unit"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:224
+msgid "Max characters"
+msgstr ""
+
+#. translators: 1: file types, 2: size in MB, 3: settings link
+#: includes/admin/class-ajs-po-admin.php:232
+#, php-format
+msgid "Allowed: %1$s, up to %2$s MB. Change this in %3$s."
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:235
+msgid "settings"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:270
+msgid "Price type"
+msgstr ""
+
+#: includes/admin/class-ajs-po-admin.php:280
+msgid "Remove choice"
+msgstr ""
+
+#. translators: %d: number of products
+#: includes/admin/class-ajs-po-admin.php:364
+#, php-format
+msgid "Options copied to %d product."
+msgid_plural "Options copied to %d products."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-ajs-po-admin.php:390
+msgid "Remove this option?"
+msgstr ""
+
+#. translators: %s: product name
+#: includes/class-ajs-po-cart.php:77
+#, php-format
+msgid "The options of \"%s\" have changed since you ordered it. Please choose them again."
+msgstr ""
+
+#: includes/class-ajs-po-cart.php:95
+msgid "This page has expired. Please reload it and choose your options again."
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:43
+msgid "Dropdown"
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:44
+msgid "Radio buttons"
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:45
+msgid "Checkboxes"
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:46
+msgid "Text"
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:47
+msgid "Number (price per unit)"
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:48
+msgid "File upload"
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:73
+msgid "No extra cost"
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:77
+msgid "Fixed amount"
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:81
+msgid "Percentage of price"
+msgstr ""
+
+#: includes/class-ajs-po-fields.php:85
+msgid "Price per unit"
+msgstr ""
+
+#. translators: 1: price, 2: unit such as "cm"
+#: includes/class-ajs-po-fields.php:240
+#, php-format
+msgid "%1$s / %2$s"
+msgstr ""
+
+#. translators: 1: price, 2: unit such as "cm"
+#: includes/class-ajs-po-fields.php:240
+msgid "unit"
+msgstr ""
+
+#: includes/class-ajs-po-frontend.php:93
+msgid "Total"
+msgstr ""
+
+#: includes/class-ajs-po-frontend.php:166
+msgid "required"
+msgstr ""
+
+#: includes/class-ajs-po-frontend.php:188
+msgid "Choose an option"
+msgstr ""
+
+#: includes/class-ajs-po-frontend.php:301
+msgid "Select options"
+msgstr ""
+
+#. translators: %s: product name
+#: includes/class-ajs-po-frontend.php:315
+#, php-format
+msgid "Select options for &ldquo;%s&rdquo;"
+msgstr ""
+
+#: includes/class-ajs-po-plugin.php:100
+msgid "AJS Product Options & Pricing needs WooCommerce to be installed and active."
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:24
+#: includes/class-ajs-po-settings.php:42
+msgid "Product options"
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:44
+msgid "Options are added per product, in the \"Options\" tab of the Product data box. These settings apply to all products."
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:48
+msgid "Price summary"
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:49
+msgid "Show an options total and the final price under the options on the product page."
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:55
+msgid "Max upload size (MB)"
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:60
+msgid "Also limited by the server's upload_max_filesize."
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:68
+msgid "Allowed file types"
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:72
+msgid "Comma-separated extensions. Only types WordPress allows for uploads are accepted."
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:75
+msgid "Remove unused uploads after (days)"
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:80
+msgid "Files from carts that never became orders are deleted after this many days."
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:88
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: includes/class-ajs-po-settings.php:89
+msgid "Remove plugin settings and product options when the plugin is deleted. Order data and files attached to orders are kept."
+msgstr ""
+
+#. translators: %s: option label
+#: includes/class-ajs-po-submission.php:97
+#, php-format
+msgid "\"%s\" is required."
+msgstr ""
+
+#. translators: 1: option label, 2: max characters
+#: includes/class-ajs-po-submission.php:106
+#, php-format
+msgid "\"%1$s\" can be at most %2$d characters."
+msgstr ""
+
+#. translators: 1: option label, 2: minimum, 3: maximum
+#: includes/class-ajs-po-submission.php:117
+#, php-format
+msgid "\"%1$s\" must be between %2$s and %3$s."
+msgstr ""
+
+#. translators: 1: option label, 2: minimum
+#: includes/class-ajs-po-submission.php:119
+#, php-format
+msgid "\"%1$s\" must be at least %2$s."
+msgstr ""
+
+#. translators: 1: option label, 2: step
+#: includes/class-ajs-po-submission.php:124
+#, php-format
+msgid "\"%1$s\" must be in steps of %2$s."
+msgstr ""
+
+#. translators: 1: file types, 2: max size in MB
+#: includes/class-ajs-po-uploads.php:72
+#, php-format
+msgid "%1$s, up to %2$s MB."
+msgstr ""
+
+#. translators: 1: option label, 2: size in MB
+#: includes/class-ajs-po-uploads.php:139
+#, php-format
+msgid "\"%1$s\": the file is larger than %2$s MB."
+msgstr ""
+
+#. translators: %s: option label
+#: includes/class-ajs-po-uploads.php:143
+#, php-format
+msgid "\"%s\": the file could not be uploaded. Please try again."
+msgstr ""
+
+#. translators: 1: option label, 2: allowed types
+#: includes/class-ajs-po-uploads.php:153
+#, php-format
+msgid "\"%1$s\": this file type is not allowed. Allowed: %2$s."
+msgstr ""
+
+#: includes/class-ajs-po-uploads.php:158
+msgid "Uploads are not possible right now. Please contact the store."
+msgstr ""
+
+#. translators: %s: option label
+#: includes/class-ajs-po-uploads.php:165
+#, php-format
+msgid "\"%s\": the file could not be saved."
+msgstr ""
+
+#: includes/class-ajs-po-uploads.php:248
+msgid "Download customer file"
+msgstr ""
+
+#: includes/class-ajs-po-uploads.php:262
+msgid "You are not allowed to download this file."
+msgstr ""
+
+#: includes/class-ajs-po-uploads.php:272
+msgid "File not found."
+msgstr ""
