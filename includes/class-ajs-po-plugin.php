@@ -62,6 +62,7 @@ final class AJS_PO_Plugin {
 		require_once AJS_PO_DIR . 'includes/class-ajs-po-fields.php';
 		require_once AJS_PO_DIR . 'includes/class-ajs-po-settings.php';
 		require_once AJS_PO_DIR . 'includes/class-ajs-po-submission.php';
+		require_once AJS_PO_DIR . 'includes/class-ajs-po-pricing.php';
 		require_once AJS_PO_DIR . 'includes/class-ajs-po-frontend.php';
 		require_once AJS_PO_DIR . 'includes/class-ajs-po-cart.php';
 		require_once AJS_PO_DIR . 'includes/admin/class-ajs-po-admin.php';

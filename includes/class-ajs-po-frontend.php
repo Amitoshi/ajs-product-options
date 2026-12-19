@@ -39,6 +39,7 @@ class AJS_PO_Frontend {
 	 */
 	public static function register_assets() {
 		wp_register_style( 'ajs-po-frontend', AJS_PO_URL . 'assets/css/frontend.css', array(), AJS_PO_VERSION );
+		wp_register_script( 'ajs-po-frontend', AJS_PO_URL . 'assets/js/frontend.js', array( 'jquery' ), AJS_PO_VERSION, true );
 	}
 
 	/**
@@ -63,8 +64,10 @@ class AJS_PO_Frontend {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- only used to refill the form; escaped on output.
 		$posted = isset( $_POST['ajs_po'] ) && is_array( $_POST['ajs_po'] ) ? AJS_PO_Submission::read( $fields, wp_unslash( $_POST['ajs_po'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned in read().
 
+		wp_enqueue_script( 'ajs-po-frontend' );
+
 		?>
-		<div class="ajs-po-options" data-product-id="<?php echo esc_attr( (string) $product->get_id() ); ?>">
+		<div class="ajs-po-options" data-product-id="<?php echo esc_attr( (string) $product->get_id() ); ?>" data-config="<?php echo esc_attr( (string) wp_json_encode( self::price_config( $product, $fields ) ) ); ?>">
 			<?php wp_nonce_field( AJS_PO_Submission::NONCE_ACTION, AJS_PO_Submission::NONCE_FIELD, false ); ?>
 			<?php
 			foreach ( $fields as $field ) {
@@ -79,8 +82,64 @@ class AJS_PO_Frontend {
 			 */
 			do_action( 'ajs_po_after_fields', $product, $fields );
 			?>
+
+			<?php if ( 'yes' === get_option( 'ajs_po_show_totals', 'yes' ) ) : ?>
+				<div class="ajs-po-totals" aria-live="polite" hidden>
+					<div class="ajs-po-totals-row">
+						<span><?php esc_html_e( 'Options', 'ajs-product-options' ); ?></span>
+						<span class="ajs-po-total-options"></span>
+					</div>
+					<div class="ajs-po-totals-row ajs-po-totals-row--final">
+						<span><?php esc_html_e( 'Total', 'ajs-product-options' ); ?></span>
+						<span class="ajs-po-total-final"></span>
+					</div>
+				</div>
+			<?php endif; ?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * What the live price preview needs: price rules (no labels), the base price
+	 * as displayed (with or without tax, like the shop shows it), and the price format.
+	 * The cart always recalculates on the server; this is only a preview.
+	 *
+	 * @param WC_Product $product Product.
+	 * @param array      $fields  Fields.
+	 * @return array
+	 */
+	private static function price_config( WC_Product $product, array $fields ) {
+		$rules = array();
+		foreach ( $fields as $field ) {
+			$rule = array(
+				'id'   => $field['id'],
+				'type' => $field['type'],
+			);
+			if ( isset( $field['choices'] ) ) {
+				$rule['choices'] = array();
+				foreach ( $field['choices'] as $choice ) {
+					$rule['choices'][ $choice['id'] ] = array( $choice['price_type'], (float) $choice['price'] );
+				}
+			} else {
+				$rule['price'] = array( $field['price_type'], (float) $field['price'] );
+			}
+			$rules[] = $rule;
+		}
+
+		return array(
+			'fields'   => $rules,
+			// Variable products: the base comes from the chosen variation (found_variation event).
+			'base'     => $product->is_type( 'variable' ) ? null : (float) wc_get_price_to_display( $product ),
+			// Tax factor so fixed amounts display like the product price (incl./excl. tax).
+			'taxRatio' => (float) wc_get_price_to_display( $product, array( 'price' => 100 ) ) / 100,
+			'format'   => array(
+				'symbol'   => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
+				'pattern'  => html_entity_decode( get_woocommerce_price_format(), ENT_QUOTES, 'UTF-8' ),
+				'decimals' => wc_get_price_decimals(),
+				'decimal'  => wc_get_price_decimal_separator(),
+				'thousand' => wc_get_price_thousand_separator(),
+			),
+		);
 	}
 
 	/**
