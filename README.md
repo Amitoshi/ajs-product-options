@@ -129,9 +129,9 @@ customers only see their original file name, and admins download through PHP.
 
 ## Screenshots
 
-| Product page | Product editor | Cart (blocks) |
-|---|---|---|
-| ![](screenshots/product-page.png) | ![](screenshots/editor.png) | ![](screenshots/cart.png) |
+| Product page with live price | Block cart with the chosen options |
+|---|---|
+| ![](screenshots/product-page.png) | ![](screenshots/cart.png) |
 
 ## What I'd add next
 
