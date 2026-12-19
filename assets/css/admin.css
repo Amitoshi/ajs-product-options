@@ -1,0 +1,141 @@
+/* AJS Product Options: product editor */
+
+.ajs-po-admin {
+	padding: 12px;
+}
+
+.ajs-po-intro {
+	margin: 0 0 12px;
+	color: #50575e;
+}
+
+.ajs-po-field {
+	border: 1px solid #dcdcde;
+	background: #fff;
+	margin-bottom: 8px;
+}
+
+.ajs-po-field-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	background: #f6f7f7;
+}
+
+.ajs-po-field-type {
+	color: #646970;
+}
+
+.ajs-po-badge {
+	font-size: 11px;
+	background: #dcdcde;
+	border-radius: 2px;
+	padding: 0 6px;
+}
+
+.ajs-po-head-actions {
+	margin-left: auto;
+	display: flex;
+	gap: 12px;
+}
+
+.ajs-po-handle,
+.ajs-po-choice-handle {
+	cursor: move;
+	color: #8c8f94;
+}
+
+.ajs-po-field-body {
+	display: none;
+	padding: 10px 12px;
+}
+
+.ajs-po-field.is-open .ajs-po-field-body {
+	display: block;
+}
+
+/* WooCommerce panels float labels; reset that inside our boxes. */
+.woocommerce_options_panel .ajs-po-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 10px;
+	padding: 0;
+}
+
+.woocommerce_options_panel .ajs-po-row > label:first-child {
+	float: none;
+	width: 120px;
+	margin: 0;
+	padding: 0;
+}
+
+.woocommerce_options_panel .ajs-po-row input[type="text"] {
+	float: none;
+	width: 280px;
+	max-width: 100%;
+}
+
+.woocommerce_options_panel .ajs-po-row .ajs-po-amount,
+.woocommerce_options_panel .ajs-po-mini input {
+	width: 80px;
+}
+
+.woocommerce_options_panel .ajs-po-row select {
+	float: none;
+	width: auto;
+}
+
+.woocommerce_options_panel .ajs-po-inline {
+	float: none;
+	width: auto;
+	margin: 0;
+}
+
+.ajs-po-mini {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.ajs-po-choices {
+	margin-bottom: 6px;
+}
+
+.ajs-po-choices td,
+.ajs-po-choices th {
+	vertical-align: middle;
+	padding: 6px;
+}
+
+.woocommerce_options_panel .ajs-po-choices input[type="text"] {
+	float: none;
+	width: 100%;
+}
+
+.woocommerce_options_panel .ajs-po-choices select {
+	float: none;
+	width: 100%;
+}
+
+.ajs-po-col-handle,
+.ajs-po-col-remove {
+	width: 24px;
+}
+
+.ajs-po-remove-choice {
+	font-size: 18px;
+	line-height: 1;
+}
+
+.ajs-po-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.ajs-po-copy {
+	margin-top: 12px;
+}
