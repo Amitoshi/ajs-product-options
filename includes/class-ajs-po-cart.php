@@ -57,7 +57,21 @@ class AJS_PO_Cart {
 
 		// "Order again": check the saved values against the product's current options.
 		if ( isset( $cart_item_data['ajs_po']['values'] ) && is_array( $cart_item_data['ajs_po']['values'] ) ) {
-			$errors = AJS_PO_Submission::validate( $fields, $cart_item_data['ajs_po']['values'] );
+			$saved = $cart_item_data['ajs_po']['values'];
+
+			// Re-read the saved values with today's fields: a deleted field or choice gets dropped.
+			$clean = AJS_PO_Submission::read( $fields, $saved );
+			foreach ( $fields as $field ) {
+				if ( 'file' === $field['type'] && isset( $saved[ $field['id'] ] ) ) {
+					$clean[ $field['id'] ] = $saved[ $field['id'] ]; // Files can't be re-read from a form.
+				}
+			}
+
+			ksort( $clean );
+			ksort( $saved );
+			$changed = wp_json_encode( $clean ) !== wp_json_encode( $saved );
+			$errors  = $changed ? array( 'changed' ) : AJS_PO_Submission::validate( $fields, $clean );
+
 			if ( $errors ) {
 				/* translators: %s: product name */
 				wc_add_notice( sprintf( esc_html__( 'The options of "%s" have changed since you ordered it. Please choose them again.', 'ajs-product-options' ), esc_html( get_the_title( $product_id ) ) ), 'error' );

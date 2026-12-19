@@ -50,6 +50,7 @@ final class AJS_PO_Plugin {
 
 		AJS_PO_Frontend::init();
 		AJS_PO_Cart::init();
+		AJS_PO_Order::init();
 
 		add_filter( 'woocommerce_get_sections_products', array( 'AJS_PO_Settings', 'add_section' ) );
 		add_filter( 'woocommerce_get_settings_products', array( 'AJS_PO_Settings', 'get_settings' ), 10, 2 );
@@ -65,6 +66,7 @@ final class AJS_PO_Plugin {
 		require_once AJS_PO_DIR . 'includes/class-ajs-po-pricing.php';
 		require_once AJS_PO_DIR . 'includes/class-ajs-po-frontend.php';
 		require_once AJS_PO_DIR . 'includes/class-ajs-po-cart.php';
+		require_once AJS_PO_DIR . 'includes/class-ajs-po-order.php';
 		require_once AJS_PO_DIR . 'includes/admin/class-ajs-po-admin.php';
 	}
 
