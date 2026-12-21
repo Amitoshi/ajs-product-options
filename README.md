@@ -33,7 +33,7 @@ options with their own prices, plus an artwork upload. This plugin does that in 
 
 ## Install
 
-1. Copy the `ajs-product-options` folder to `wp-content/plugins/` and activate it.
+1. Copy the plugin folder to `wp-content/plugins/` and activate it.
 2. Edit a product, open **Product data > Options**, click **Add option**.
 3. Store-wide settings: **WooCommerce > Settings > Products > Product options**.
 
